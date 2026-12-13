@@ -1,0 +1,137 @@
+{
+  "report_id": "judgment_5591816814574834942ef1779173daf0",
+  "run_id": "run_eb943de7036c4840b6a823e182adeeec",
+  "status": "insufficient_evidence",
+  "confidence": "medium",
+  "stop_reason": "case_completed",
+  "issues": [],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_fdb4e0557ed4492c87cd96428c530bea",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "insufficient_evidence",
+        "issues": []
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "unverifiable",
+        "confidence": "medium",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "9e64720e72d70d5f9635468f5c45d5165eb5d0a2b6a17e2011d03e8a6ea1ccf7",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "39d5a85bce51a5680f5df3164c7dd16bee5643b69d14d980de82054a9c3d1bc7",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "348c83951b370bcd1385fff9267c5a0bd83d27ff1569f85ab5c4d4d6844e6ff1",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "9e64720e72d70d5f9635468f5c45d5165eb5d0a2b6a17e2011d03e8a6ea1ccf7",
+            "pointer": "/components/0"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "39d5a85bce51a5680f5df3164c7dd16bee5643b69d14d980de82054a9c3d1bc7",
+            "pointer": "/components/0"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "348c83951b370bcd1385fff9267c5a0bd83d27ff1569f85ab5c4d4d6844e6ff1",
+            "pointer": "/components/0"
+          }
+        ],
+        "reason_codes": [
+          "observed_support",
+          "missing_evidence"
+        ]
+      },
+      "artifact_quality": {
+        "status": "unverifiable",
+        "confidence": "medium",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "9e64720e72d70d5f9635468f5c45d5165eb5d0a2b6a17e2011d03e8a6ea1ccf7",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "348c83951b370bcd1385fff9267c5a0bd83d27ff1569f85ab5c4d4d6844e6ff1",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "missing_evidence"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "high",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "9e64720e72d70d5f9635468f5c45d5165eb5d0a2b6a17e2011d03e8a6ea1ccf7",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "39d5a85bce51a5680f5df3164c7dd16bee5643b69d14d980de82054a9c3d1bc7",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "348c83951b370bcd1385fff9267c5a0bd83d27ff1569f85ab5c4d4d6844e6ff1",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "attributions": [],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an inconclusive outcome overall. The Judge reported missing evidence for its assessment. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an inconclusive outcome for this step. No reliably step-associated cause is available; this does not establish missing capture or an Agent defect."
+      }
+    ]
+  }
+}

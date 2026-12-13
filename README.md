@@ -130,6 +130,48 @@ a report for a month with no transactions, exporting to a folder that does not e
 
 Use `--db <file>` with any command to work on a separate database (handy for demos).
 
+## Stage 3: KUMA evaluation
+
+The KUMA template runs the finance assistant as a persistent JSON-lines session. Build the app,
+copy its executable JAR into `kuma/`, and build the evaluation image from that folder. These
+PowerShell commands use secure prompts for credentials; do not paste API keys into this file or
+into commands saved in shell history.
+
+From the repository root, build and package the project, copy the JAR, then enter the KUMA folder:
+
+```powershell
+mvn package
+Copy-Item target/finance-assistant.jar kuma/my-agent.jar -Force
+Push-Location kuma
+docker build -t java-agent-eval:course .
+```
+
+Run a local preflight with a sample question. Set `PREFLIGHT_INPUTS` to a JSON array of questions
+supported by the assistant. The mounted `results/` folder receives the local run output.
+
+```powershell
+$llmSecure = Read-Host 'LLM API key' -AsSecureString
+$env:LLM_API_KEY = [System.Net.NetworkCredential]::new('', $llmSecure).Password
+$env:PREFLIGHT_INPUTS = '["How much did I spend in August 2026?"]'
+New-Item -ItemType Directory -Path results -Force | Out-Null
+docker run --rm -e LLM_API_KEY -e PREFLIGHT_INPUTS --mount "type=bind,source=$((Get-Location).Path)\results,target=/results" java-agent-eval:course python preflight.py
+```
+
+For the official KUMA evaluation, provide both credentials, set the step limit, and keep the results
+mounted so the Case and Judge report are saved on the host. Official evaluation uses KUMA credits.
+
+```powershell
+$kumaSecure = Read-Host 'KUMA API key' -AsSecureString
+$env:KUMA_API_KEY = [System.Net.NetworkCredential]::new('', $kumaSecure).Password
+$env:KUMA_MAX_STEPS = '3'
+docker run --rm -e KUMA_API_KEY -e LLM_API_KEY -e KUMA_MAX_STEPS --mount "type=bind,source=$((Get-Location).Path)\results,target=/results" java-agent-eval:course
+Remove-Item Env:KUMA_API_KEY
+Remove-Item Env:LLM_API_KEY
+Remove-Item Env:KUMA_MAX_STEPS
+Remove-Item Env:PREFLIGHT_INPUTS
+Pop-Location
+```
+
 ## Project structure
 
 ```

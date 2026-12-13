@@ -1,0 +1,104 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "For July to September 2026, total income was $12,950.00 and total spending was $11,202.47, leaving a net of $1,747.53. Rent was the largest category at $4,350.00 (38.8% of spending), followed by Groceries at $2,495.77 (22.3%) and Shopping at $1,825.30 (16.3%). The category totals add up to the overall spending figure. Because transactions only exist for these three months, the all-time totals match the period. Income excludes Transfers (such as credit-card payments), but the $240.00 in Transfers is included in spending, so it may be double-counted. Excluding it, the net would be about $1,987.53. I can check the monthly breakdown or the Transfers transactions if you want to confirm that.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_9da6857d688843d0b1f62badcd4e8fe8",
+      "case_id": "case_4ed4fb166fcd40238ebfdba2ccac426a",
+      "input_id": "step-1",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_9da6857d688843d0b1f62badcd4e8fe8",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-39e8abe16f2151a7faa70f2152e776f1",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "6b00f15f2b52ed9b5e9429e1298cb1deffc618d0a005a62d151f600266ab6da1",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "dca12313f620ffad78fdace54f692e5129e46f153e1ff274c42140840543ab1a"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

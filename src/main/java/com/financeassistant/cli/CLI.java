@@ -13,6 +13,7 @@ import com.financeassistant.config.Config;
 import com.financeassistant.controller.AgentController;
 import com.financeassistant.controller.ImportOutcome;
 import com.financeassistant.db.DatabaseManager;
+import com.financeassistant.eval.EvalMain;
 import com.financeassistant.export.ExportFileExistsException;
 import com.financeassistant.goal.Goal;
 import com.financeassistant.goal.GoalProgress;
@@ -64,6 +65,10 @@ public class CLI {
     }
 
     public static void main(String[] args) {
+        if (args.length > 0 && args[0].equals("--eval-session")) {
+            EvalMain.main(args);
+            return;
+        }
         List<String> rest = new ArrayList<>(Arrays.asList(args));
         int db = rest.indexOf("--db");
         if (db >= 0 && db + 1 < rest.size()) {

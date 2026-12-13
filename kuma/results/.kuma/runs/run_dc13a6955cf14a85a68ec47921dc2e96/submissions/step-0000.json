@@ -1,0 +1,104 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "The proposed budget is not feasible on this data. Actual spending exceeded the limit in four of five categories in at least one month:\n- Rent: $1,450.00 each month vs. $1,200.00 limit (over by $250.00).\n- Groceries: $751.77 (Jul), $943.81 (Aug), $800.19 (Sep) vs. $400.00 limit.\n- Dining: $284.11, $313.56, $244.13 vs. $200.00 limit.\n- Shopping: $212.46 (Jul) and $1,466.86 (Sep) vs. $150.00 limit; August ($145.98) was under.\n- Subscriptions: $39.97, $39.97, $41.97 vs. $100.00 limit, so this one is comfortably within budget.\nThe five proposed limits total $2,050.00 a month, but the five categories actually cost $2,738.31 (Jul), $2,893.32 (Aug) and $4,003.15 (Sep). Income was $3,700.00 in August and September, so those two months were already short before any other spending. A realistic budget would need higher limits for Rent, Groceries and Dining, or a plan to cut back, especially on Shopping.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_dc13a6955cf14a85a68ec47921dc2e96",
+      "case_id": "case_2f84d01e7b1d41e0bcbd169286c58873",
+      "input_id": "step-1",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_dc13a6955cf14a85a68ec47921dc2e96",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-97b66b38dbbfbe881036fe8212c81228",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "4ff065f82fc4de01fb92fdcd925c326f7f3e2ed0d3eb9ab9eb5cff1f9b81d863",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "ab5c68cd4f9c3641040326e669c99d626f3d71ee50693d157d16c83e474e397e"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

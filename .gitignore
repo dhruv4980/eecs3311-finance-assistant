@@ -12,9 +12,17 @@ data/
 target/
 out/
 *.class
+kuma/my-agent.jar
 
 # IDE
 .idea/
 *.iml
 .vscode/
 .DS_Store
+bin/
+.project
+dependency-reduced-pom.xml
+kuma/results.zip
+kuma/results/.kuma/requests.lock
+kuma/my-agent.jar
+kuma/KUMA-Guide.pdf

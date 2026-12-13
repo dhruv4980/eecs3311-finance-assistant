@@ -28,7 +28,7 @@ import java.util.function.Supplier;
  */
 public class FinanceAgent {
     private static final Type ARGS_TYPE = new TypeToken<Map<String, Object>>() { }.getType();
-    private static final int MAX_RESULT_CHARS = 6000;
+    private static final int MAX_RESULT_CHARS = 20000;
 
     private final LLMClient llm;
     private final ConversationMemory memory;

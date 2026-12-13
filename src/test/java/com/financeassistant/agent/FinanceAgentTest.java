@@ -11,6 +11,8 @@ import com.financeassistant.llm.FakeLLMClient;
 import com.financeassistant.model.CategorySource;
 import com.financeassistant.model.ChatMessage;
 import com.financeassistant.model.Transaction;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import java.time.LocalDate;
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -37,6 +39,12 @@ public class FinanceAgentTest {
         Transaction t = new Transaction(date, amount, description);
         t.setCategory(category, CategorySource.USER);
         db.save(t);
+    }
+
+    private void addMany(LocalDate firstDate, int count) {
+        for (int i = 0; i < count; i++) {
+            add(firstDate.plusDays(i % 28), -1, "TEST TRANSACTION " + i, "Dining");
+        }
     }
 
     /** An LLM that plays back fixed replies in order. */
@@ -137,6 +145,57 @@ public class FinanceAgentTest {
         // largest spending first, and only 2 listed
         assertTrue(result.indexOf("-60.0") < result.indexOf("-40.0"));
         assertTrue(!result.contains("-25.0"));
+    }
+
+    @Test
+    public void searchToolReturnsSixtyTransactionsWithLimitOneHundred() {
+        addMany(LocalDate.of(2026, 7, 1), 60);
+
+        JsonObject result = JsonParser.parseString(new TransactionSearchTool().execute(
+                Map.of("month", "2026-07", "limit", 100.0))).getAsJsonObject();
+
+        assertEquals(60, result.get("matchCount").getAsInt());
+        assertEquals(60, result.getAsJsonArray("transactions").size());
+    }
+
+    @Test
+    public void searchToolClampsLimitToTwoHundred() {
+        addMany(LocalDate.of(2026, 6, 1), 205);
+
+        JsonObject result = JsonParser.parseString(new TransactionSearchTool().execute(
+                Map.of("month", "2026-06", "limit", 500.0))).getAsJsonObject();
+
+        assertEquals(205, result.get("matchCount").getAsInt());
+        assertEquals(200, result.getAsJsonArray("transactions").size());
+    }
+
+    @Test
+    public void toolResultBetweenSixAndTwentyThousandCharactersIsNotTruncated() {
+        String expected = "x".repeat(7000);
+        FinanceAgent agent = agent(scripted(), 1);
+        agent.registerTool(new Tool() {
+            @Override
+            public String getName() {
+                return "large_result";
+            }
+
+            @Override
+            public String getDescription() {
+                return "Returns a large result for this test.";
+            }
+
+            @Override
+            public String getParameters() {
+                return "none";
+            }
+
+            @Override
+            public String execute(Map<String, Object> args) {
+                return expected;
+            }
+        });
+
+        assertEquals(expected, agent.executeTool("large_result", Map.of()));
     }
 
     @Test(expected = IllegalArgumentException.class)

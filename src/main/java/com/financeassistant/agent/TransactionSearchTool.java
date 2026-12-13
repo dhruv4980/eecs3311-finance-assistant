@@ -29,7 +29,7 @@ public class TransactionSearchTool implements Tool {
     @Override
     public String getParameters() {
         return "month (optional, YYYY-MM), category (optional), text (optional, e.g. a merchant name), "
-                + "sort (optional: \"date\" newest first [default] or \"amount\" largest spending first), limit (optional, default 15, max 50)";
+                + "sort (optional: \"date\" newest first [default] or \"amount\" largest spending first), limit (optional, default 15, max 200)";
     }
 
     @Override
@@ -38,7 +38,7 @@ public class TransactionSearchTool implements Tool {
         String category = ToolArgs.text(args, "category");
         String text = ToolArgs.text(args, "text");
         String sort = ToolArgs.text(args, "sort");
-        int limit = ToolArgs.integer(args, "limit", 15, 1, 50);
+        int limit = ToolArgs.integer(args, "limit", 15, 1, 200);
         String needle = text == null ? null : text.toUpperCase(Locale.ROOT);
 
         List<Transaction> matches = db.find(Transaction.class, t ->

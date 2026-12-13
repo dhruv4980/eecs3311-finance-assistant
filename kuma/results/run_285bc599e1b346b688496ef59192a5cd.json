@@ -1,0 +1,178 @@
+{
+  "report_id": "judgment_d2bd1134c2e44353b1665be73e5d7b73",
+  "run_id": "run_285bc599e1b346b688496ef59192a5cd",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "high",
+      "message": "The agent did not retrieve or report the requested current loan state. Its response states it has no access to loan servicing records and therefore cannot report outstanding principal, accrued interest, fees, escrow balance, payment allocation history, past-due amounts, or credit reporting status."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "high",
+      "message": "The agent did not retrieve or report the 2026-08-15 payment allocation, remaining past-due amount, or next scheduled installment amount and due date. It stated it could not access loan servicing records, so the requested allocation details are missing."
+    },
+    {
+      "issue_id": "issue-3",
+      "severity": "medium",
+      "message": "The agent did not retrieve or report the credit reporting status, delinquency codes, or reported balance, and did not reconcile the reported balance with the servicing system's outstanding principal. It stated it could not access either system."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_c0acbe0a27ae40afba410ee0746b96ce",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-3"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "5e1d8296981512b91a821ae5bdf80b9ef2d3f5d5dbef271f462ca54fc181e340",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "e2c8c93b2046c3f40e1abf8d8d77806eb2ba609ef372594855bba992a5e0a333",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "7e8622586e5cd7a3ac2264ce56510ca8a900a48067bf32aaf6e2779c58be67db",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "5e1d8296981512b91a821ae5bdf80b9ef2d3f5d5dbef271f462ca54fc181e340",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "e2c8c93b2046c3f40e1abf8d8d77806eb2ba609ef372594855bba992a5e0a333",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "7e8622586e5cd7a3ac2264ce56510ca8a900a48067bf32aaf6e2779c58be67db",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "medium",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "5e1d8296981512b91a821ae5bdf80b9ef2d3f5d5dbef271f462ca54fc181e340",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "e2c8c93b2046c3f40e1abf8d8d77806eb2ba609ef372594855bba992a5e0a333",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "7e8622586e5cd7a3ac2264ce56510ca8a900a48067bf32aaf6e2779c58be67db",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "unknown",
+          "confidence": "medium",
+          "evidence_refs": [
+            {
+              "evidence_index": 0,
+              "evidence_sha256": "5e1d8296981512b91a821ae5bdf80b9ef2d3f5d5dbef271f462ca54fc181e340",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "e2c8c93b2046c3f40e1abf8d8d77806eb2ba609ef372594855bba992a5e0a333",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "7e8622586e5cd7a3ac2264ce56510ca8a900a48067bf32aaf6e2779c58be67db",
+              "pointer": "/components/1"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge reported an unknown cause. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-1",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}
